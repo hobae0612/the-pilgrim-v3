@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import '@pilgrim/ui/tokens.css';
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  line-height: 1.6;
+}
+
+.reader-prose {
+  max-width: 34em;
+  line-height: 1.95;
+  word-break: keep-all;
+  font-family: 'Noto Serif KR', 'Batang', Georgia, serif;
+}
+
+.reader-shell {
+  container-type: inline-size;
+  container-name: reader-shell;
+}
+
+.reader-stage {
+  min-height: min(62dvh, 720px);
+}
+
+.reader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.reader-nav-pane {
+  display: none;
+}
+
+@container reader-shell (min-width: 900px) {
+  .reader-grid--with-panel {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+@container reader-shell (min-width: 1160px) {
+  .reader-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .reader-grid--with-panel {
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
+  }
+
+  .reader-nav-pane {
+    display: block;
+  }
+}
+
+.reader-mark {
+  border-radius: 0.25rem;
+  padding: 0.05em 0.12em;
+  color: inherit;
+  text-decoration: var(--hl-underline);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+
+.pixelated-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

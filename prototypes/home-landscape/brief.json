@@ -1,0 +1,201 @@
+{
+  "size": [480, 200],
+  "scene": [1, 1],
+  "planes": ["mid", "far"],
+  "backdrop": true,
+  "shapes": [
+    {
+      "id": "sky_band",
+      "plane": "sky",
+      "box": [0, 0, 1, 0.56],
+      "tone": "#e8d5b8",
+      "form": "flat",
+      "pattern": "none",
+      "role": "mass"
+    },
+    {
+      "id": "mountain_ridge",
+      "plane": "far",
+      "outline": [
+        [0, 0.44], [0.12, 0.28], [0.24, 0.36], [0.38, 0.24],
+        [0.52, 0.35], [0.66, 0.27], [0.80, 0.34], [1, 0.30],
+        [1, 0.62], [0, 0.62]
+      ],
+      "tone": "#8a9488",
+      "form": "relief",
+      "pattern": { "kind": "marks", "cell": 0.04 },
+      "role": "mass"
+    },
+    {
+      "id": "city_walls",
+      "plane": "far",
+      "outline": [
+        [0.74, 0.36], [0.76, 0.25], [0.79, 0.25], [0.80, 0.19],
+        [0.83, 0.19], [0.84, 0.28], [0.88, 0.24], [0.91, 0.24],
+        [0.92, 0.34], [0.95, 0.34], [0.95, 0.46], [0.74, 0.46]
+      ],
+      "tone": "#a69c84",
+      "form": "relief",
+      "pattern": { "kind": "courses", "cell": 0.025 },
+      "role": "mass"
+    },
+    {
+      "id": "city_window",
+      "plane": "far",
+      "box": [0.81, 0.23, 0.014, 0.024],
+      "tone": "#f3c76b",
+      "form": "flat",
+      "pattern": "none",
+      "role": "light",
+      "emis": 110
+    },
+    {
+      "id": "mid_hills",
+      "plane": "mid",
+      "outline": [
+        [0, 0.50], [0.16, 0.41], [0.34, 0.47], [0.54, 0.40],
+        [0.72, 0.46], [0.88, 0.42], [1, 0.47], [1, 0.70], [0, 0.70]
+      ],
+      "tone": "#5c745c",
+      "form": "relief",
+      "pattern": { "kind": "clumps", "cell": 0.04 },
+      "edge": { "kind": "wobble", "amp": 0.015, "cell": 0.04 },
+      "role": "mass"
+    },
+    {
+      "id": "wicket_gate",
+      "plane": "mid",
+      "box": [0.58, 0.39, 0.085, 0.19],
+      "tone": "#8a8374",
+      "form": "relief",
+      "pattern": { "kind": "courses", "cell": 0.025 },
+      "cast": "none",
+      "role": "mass"
+    },
+    {
+      "id": "gate_lantern",
+      "plane": "mid",
+      "box": [0.616, 0.44, 0.014, 0.026],
+      "tone": "#f0c164",
+      "form": "flat",
+      "pattern": "none",
+      "role": "light",
+      "emis": 115
+    },
+    {
+      "id": "meadow_ground",
+      "plane": "play",
+      "box": [0, 0.59, 1, 0.41],
+      "tone": "#465e46",
+      "form": { "kind": "plane", "pitch": 68, "yaw": 0, "horizon": 0.59 },
+      "pattern": { "kind": "clumps", "cell": 0.04 },
+      "role": "mass"
+    },
+    {
+      "id": "pilgrim_road",
+      "plane": "play",
+      "outline": [
+        [0.08, 1.0], [0.40, 1.0], [0.52, 0.73], [0.635, 0.59],
+        [0.60, 0.59], [0.43, 0.72]
+      ],
+      "tone": "#937c5b",
+      "form": { "kind": "plane", "pitch": 68, "yaw": -8, "horizon": 0.59 },
+      "pattern": { "kind": "marks", "cell": 0.035 },
+      "role": "mass"
+    },
+    {
+      "id": "trees_left",
+      "plane": "play",
+      "box": [0.06, 0.46, 0.14, 0.24],
+      "tone": "#344a36",
+      "form": { "kind": "round", "of": "dome" },
+      "pattern": { "kind": "clumps", "cell": 0.035 },
+      "edge": { "kind": "scallop", "amp": 0.02, "cell": 0.04 },
+      "role": "mass"
+    },
+    {
+      "id": "milestone",
+      "plane": "play",
+      "box": [0.46, 0.68, 0.028, 0.075],
+      "tone": "#827c6e",
+      "form": { "kind": "round", "of": "cylinder" },
+      "pattern": { "kind": "marks", "cell": 0.025 },
+      "role": "accent"
+    },
+    {
+      "id": "pilgrim",
+      "plane": "play",
+      "box": [0.31, 0.64, 0.038, 0.135],
+      "tone": "#3c5444",
+      "form": "flat",
+      "pattern": "none",
+      "figure": true,
+      "role": "accent"
+    },
+    {
+      "id": "pilgrim_lantern",
+      "plane": "play",
+      "box": [0.345, 0.705, 0.010, 0.018],
+      "tone": "#f7cd74",
+      "form": "flat",
+      "pattern": "none",
+      "role": "light",
+      "emis": 115
+    },
+    {
+      "id": "fore_left",
+      "plane": "fore",
+      "outline": [
+        [0, 0.78], [0.09, 0.82], [0.16, 0.90], [0.22, 1.0], [0, 1.0]
+      ],
+      "tone": "#253627",
+      "form": "relief",
+      "pattern": { "kind": "clumps", "cell": 0.04 },
+      "edge": { "kind": "wobble", "amp": 0.02, "cell": 0.04 },
+      "role": "mass"
+    },
+    {
+      "id": "fore_right",
+      "plane": "fore",
+      "outline": [
+        [0.78, 1.0], [0.85, 0.88], [0.93, 0.82], [1, 0.77], [1, 1.0]
+      ],
+      "tone": "#253627",
+      "form": "relief",
+      "pattern": { "kind": "clumps", "cell": 0.04 },
+      "edge": { "kind": "wobble", "amp": 0.02, "cell": 0.04 },
+      "role": "mass"
+    }
+  ],
+  "light": {
+    "key": {
+      "azimuth": 40,
+      "elevation": 24,
+      "behind": false,
+      "color": "#ffdeb5",
+      "intensity": 1.05
+    },
+    "fill": {
+      "near": 0.44,
+      "far": 0.54
+    },
+    "haze": {
+      "color": "#e6d4ba",
+      "from": 0.16,
+      "to": 0.58
+    },
+    "lamps": [
+      { "x": 0.619, "y": 0.466, "radius": 0.28, "color": "#f4ba62", "plane": "mid" },
+      { "x": 0.350, "y": 0.714, "radius": 0.25, "color": "#f7c96d", "plane": "play" }
+    ],
+    "mirrors": []
+  },
+  "motion": [],
+  "regions": [
+    { "name": "pilgrim", "box": [0.28, 0.62, 0.10, 0.18], "shape": "pilgrim" },
+    { "name": "gate", "box": [0.55, 0.40, 0.14, 0.20], "shape": "wicket_gate" },
+    { "name": "city", "box": [0.72, 0.23, 0.25, 0.25], "shape": "city_walls" },
+    { "name": "road", "box": [0.16, 0.68, 0.38, 0.30], "shape": "pilgrim_road" },
+    { "name": "meadow", "box": [0.55, 0.65, 0.30, 0.25], "shape": "meadow_ground" }
+  ]
+}

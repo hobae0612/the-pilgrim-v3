@@ -1,0 +1,34 @@
+# Dependencies & build outputs
+node_modules/
+.pnpm-store/
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Bible source / normalized / generated local artifacts (license & read-only protection)
+data/source/
+data/normalized/
+data/generated/
+
+# Logs & temporary files
+*.log
+firebase-debug.log*
+firestore-debug.log*
+tmp/
+
+# OS & editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All domain reads and writes must pass through authenticated Cloud Run Hono API services.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

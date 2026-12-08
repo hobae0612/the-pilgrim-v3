@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Verify non-secret repo hygiene
+        run: |
+          if git ls-files | grep -E '^(data/(source|normalized|generated)/|\.env($|\.))' | grep -v '\.example$'; then
+            echo "Forbidden sensitive or source data file tracked in git!"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        env:
+          PILGRIM_ENV: test
+          FIREBASE_PROJECT_ID: demo-the-pilgrim
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Beta Gate
+        run: pnpm beta:gate

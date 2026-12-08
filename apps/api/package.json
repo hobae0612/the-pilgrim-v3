@@ -1,0 +1,29 @@
+{
+  "name": "@pilgrim/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types src/server.ts",
+    "build": "node build.mjs",
+    "start": "node dist/server.mjs",
+    "worker": "node dist/worker-cli.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "1.14.1",
+    "@pilgrim/bible-core": "workspace:*",
+    "@pilgrim/config": "workspace:*",
+    "@pilgrim/game-core": "workspace:*",
+    "@pilgrim/schemas": "workspace:*",
+    "@pilgrim/types": "workspace:*",
+    "firebase-admin": "^14.5.1",
+    "hono": "4.7.10",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.4"
+  }
+}

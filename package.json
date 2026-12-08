@@ -1,0 +1,43 @@
+{
+  "name": "the-pilgrim-v3",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @pilgrim/web --filter @pilgrim/admin --filter @pilgrim/api dev",
+    "dev:web": "corepack pnpm --filter @pilgrim/web dev",
+    "dev:api": "corepack pnpm --filter @pilgrim/api dev",
+    "dev:admin": "corepack pnpm --filter @pilgrim/admin dev",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:emulator": "vitest run --config vitest.emulator.config.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:live": "playwright test --config playwright.live-emulator.config.ts",
+    "beta:gate": "node --experimental-strip-types scripts/release/beta-gate-check.ts",
+    "build": "corepack pnpm -r --if-present build",
+    "check": "corepack pnpm typecheck && corepack pnpm lint && corepack pnpm test && corepack pnpm build",
+    "bible:validate": "node --experimental-strip-types scripts/validate-bible/cli.ts",
+    "bible:golden-check": "node --experimental-strip-types scripts/validate-bible/golden-cli.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@pilgrim/api": "workspace:*",
+    "@pilgrim/bible-core": "workspace:*",
+    "@pilgrim/config": "workspace:*",
+    "@pilgrim/game-core": "workspace:*",
+    "@pilgrim/schemas": "workspace:*",
+    "@pilgrim/types": "workspace:*",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "24.0.15",
+    "eslint": "9.39.1",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "17.3.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.54.0",
+    "vitest": "3.2.4"
+  }
+}

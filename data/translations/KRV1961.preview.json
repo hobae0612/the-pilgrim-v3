@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "KBS_OFFICIAL_HAN",
+  "contentVersion": "candidate-f7321332e261bb248d94341a27aa6d57fe5c08e09445a6b750dc98cdcfdb4d86",
+  "manifestHash": "e9956524f63608257d0c6cc708c23da82534d4913318c6a13c95ebbe193cecf6",
+  "sourceHash": "e14ecab9af4bc0211c3fcb2e390f672f58932306ee3f3bfe6f7313914ecbb4f9",
+  "mode": "LOCAL_REVIEW",
+  "publishAllowed": false,
+  "report": "data/normalized/KBS-HAN/e14ecab9af4bc0211c3fcb2e390f672f58932306ee3f3bfe6f7313914ecbb4f9/report.json"
+}

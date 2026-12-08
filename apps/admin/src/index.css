@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import '@pilgrim/ui/tokens.css';
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+}

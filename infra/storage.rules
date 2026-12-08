@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Direct client Storage access is blocked; approved bible/art delivery uses explicit API/CDN policy.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
