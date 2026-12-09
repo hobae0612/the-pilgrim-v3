@@ -97,6 +97,7 @@ export interface CreateAppOptions {
   environment?: string;
   dataDir?: string | undefined;
   bibleCdnBaseUrl?: string | undefined;
+  biblePublishAllowed?: boolean | undefined;
   bibleDeliveryService?: BibleDeliveryService | undefined;
   allowedOrigins?: ReadonlySet<string> | readonly string[] | undefined;
   rateLimit?: RateLimitOptions | false | undefined;
@@ -130,6 +131,10 @@ export function createApp(options: CreateAppOptions = {}) {
   const envName = options.environment ?? process.env['PILGRIM_ENV'] ?? 'development';
 
   const bibleCdnBaseUrl = options.bibleCdnBaseUrl ?? process.env['PILGRIM_BIBLE_CDN_BASE_URL'];
+  const effectiveBiblePublishAllowed =
+    options.biblePublishAllowed ??
+    ((Boolean(bibleCdnBaseUrl?.trim()) && process.env['PILGRIM_BIBLE_PUBLISH_ALLOWED'] === 'true') ||
+      KRV1961_RIGHTS_MATRIX.publishAllowed);
   const bibleService =
     options.bibleDeliveryService ??
     (bibleCdnBaseUrl
@@ -137,6 +142,7 @@ export function createApp(options: CreateAppOptions = {}) {
           baseUrl: bibleCdnBaseUrl,
           contentVersion: process.env['PILGRIM_BIBLE_CONTENT_VERSION'],
           manifestHash: process.env['PILGRIM_BIBLE_MANIFEST_HASH'],
+          publishAllowed: effectiveBiblePublishAllowed,
         })
       : new LocalReviewBibleDeliveryService({
           environment: envName,
@@ -289,7 +295,7 @@ export function createApp(options: CreateAppOptions = {}) {
       ready: true,
       schemaVersion: 1,
       translationPreview: KRV1961_RIGHTS_MATRIX.translationId,
-      publishAllowed: KRV1961_RIGHTS_MATRIX.publishAllowed,
+      publishAllowed: effectiveBiblePublishAllowed,
     });
   });
 
@@ -299,14 +305,20 @@ export function createApp(options: CreateAppOptions = {}) {
       env: envName,
       krv1961: {
         translationId: KRV1961_RIGHTS_MATRIX.translationId,
-        publishAllowed: KRV1961_RIGHTS_MATRIX.publishAllowed,
+        publishAllowed: effectiveBiblePublishAllowed,
         readerAllowed: KRV1961_RIGHTS_MATRIX.readerAllowed,
         offlineAllowed: KRV1961_RIGHTS_MATRIX.offlineAllowed,
       },
       decisions: {
         d01: 'd3+d2+d5-google-priority',
+        d02: 'node24-cloud-run-deployed',
         d03: 'pixelcore+static-fallback',
         d04: '14-items+66-seals',
+        d05: effectiveBiblePublishAllowed ? 'immutable-gcs-cdn-published' : 'golden-verified-awaiting-cdn-publish',
+        d06: 'offline-cache-false-completion-false',
+        d08: 'deletion-status-token-30d-ttl',
+        d09: 'prod-isolated-mfa-allowlist',
+        d10: 'beta1-ranking-v1-defaults',
       },
     });
   });
@@ -370,6 +382,7 @@ export function createApp(options: CreateAppOptions = {}) {
       auditLogRepo,
       pepperKeyRing,
       churchRankingService,
+      biblePublishAllowed: effectiveBiblePublishAllowed,
       now: options.now,
     }),
   );

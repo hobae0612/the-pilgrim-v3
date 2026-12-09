@@ -64,3 +64,15 @@ variable "bible_content_version" {
   type        = string
   default     = ""
 }
+
+variable "bible_manifest_hash" {
+  description = "고정 배포할 성경 본문 manifest.json SHA-256 해시 (무결성 고정용)"
+  type        = string
+  default     = ""
+}
+
+variable "bible_publish_allowed" {
+  description = "운영 불변 CDN 성경 본문 발행 활성화 여부 (D-05 승인 시 true)"
+  type        = string
+  default     = "false"
+}

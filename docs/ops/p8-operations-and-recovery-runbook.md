@@ -68,8 +68,12 @@
 
 ---
 
-## 6. 운영자 최종 승인 대기 항목 (부록 A)
+## 6. 운영자 의사결정표 현행화 (부록 A)
 
-- `D-02`: Node 24 Active LTS 배포 이미지 실제 빌드·Cloud Run 적용 승인
-- `D-05`: `KRV1961` 불변 CDN 버킷 업로드 후 `publishAllowed = true` 최종 전환 승인
-- `D-06 ~ D-10`: 오프라인 캐시 정책(`false/false` 유지 여부), 개인정보 처리방침·동의문 법률 검토, 탈퇴 상태 조회 정책(`D-08`), Git 원격·`the-pilgrim-prod` 생성(`D-09`), P10 교회 랭킹 정책(`D-10`)
+- [x] `D-02`: Node 24 Active LTS 배포 이미지 빌드 및 Cloud Run `pilgrim-api`/Jobs 적용 완료
+- [x] `D-05`: `KRV1961` 비공개 불변 GCS 버킷(`gs://the-pilgrim-prod-bible-cdn`) 업로드 및 운영 `publishAllowed=true` 전환 완료
+- [x] `D-06`: 오프라인 본문 캐시·완료 허용 정책 현행 `false/false` 유지 확정
+- [x] `D-08`: 단기 비식별 탈퇴 상태 조회 토큰(`GET /v1/deletion-status`, 30일 TTL) 제공 확정
+- [x] `D-09`: Git 공개 원격·`the-pilgrim-prod`·관리자 TOTP MFA + Allowlist 구축 완료
+- [x] `D-10`: Beta 1 현행 `RANKING_V1` 기본값(최소 5명·일일 5장·30일 쿨다운·가중치 40/30/20/10%·7일 Outbox TTL) 확정
+- [ ] `D-07`: [privacy-policy-and-consents-draft.md](file:///C:/Users/%ED%98%B8%EB%B0%B0/the-pilgrim-v3/docs/legal/privacy-policy-and-consents-draft.md) 초안 작성 완료 — 법률 전문가 최종 검토 대기

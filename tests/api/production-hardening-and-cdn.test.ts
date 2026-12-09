@@ -266,4 +266,86 @@ describe('production ops middleware and CDN bible delivery', () => {
     const errBody = (await bibleRes.json()) as { error: { code: string } };
     expect(errBody.error.code).toBe('BIBLE_NOT_PUBLISHED');
   });
+
+  it('forwards private CDN auth headers without leaking them and reflects runtime publishAllowed=true', async () => {
+    const capturedHeaders: Array<HeadersInit | undefined> = [];
+    const validChapterBytes = Buffer.from(
+      JSON.stringify({
+        schemaVersion: 1,
+        translationId: 'KRV1961',
+        contentVersion: 'krv1961-pub-test',
+        versificationId: 'KRV1961-v1',
+        bookId: 'GEN',
+        chapter: 1,
+        verses: [{ verseId: '1', text: '태초에 하나님이 천지를 창조하시니라' }],
+      }),
+      'utf8',
+    );
+    const approvedManifest = Buffer.from(
+      JSON.stringify({
+        schemaVersion: 1,
+        translationId: 'KRV1961',
+        contentVersion: 'krv1961-pub-test',
+        versificationId: 'KRV1961-v1',
+        sourceHash: 'a'.repeat(64),
+        pipelineHash: 'b'.repeat(64),
+        approvalStatus: 'APPROVED',
+        publishAllowed: true,
+        files: [
+          {
+            path: 'GEN/1.json',
+            sha256: sha256Hex(validChapterBytes),
+            byteLength: validChapterBytes.length,
+          },
+        ],
+      }),
+      'utf8',
+    );
+
+    const cdnService = new CdnBibleDeliveryService({
+      baseUrl: 'https://storage.googleapis.com/the-pilgrim-prod-bible-cdn',
+      contentVersion: 'krv1961-pub-test',
+      publishAllowed: true,
+      getAuthHeaders: async () => ({ Authorization: 'Bearer gcs-sa-token' }),
+      fetchImpl: async (input, init) => {
+        capturedHeaders.push(init?.headers);
+        const url = String(input);
+        if (url.endsWith('/manifest.json')) {
+          return new Response(approvedManifest, { status: 200 });
+        }
+        return new Response(validChapterBytes, { status: 200 });
+      },
+    });
+
+    const app = createApp({
+      environment: 'production',
+      bibleCdnBaseUrl: 'https://storage.googleapis.com/the-pilgrim-prod-bible-cdn',
+      biblePublishAllowed: true,
+      bibleDeliveryService: cdnService,
+      allowedOrigins: ['https://the-pilgrim-prod.web.app'],
+      pepperKeyRing: {
+        activeVersion: 'v1',
+        keys: { v1: 'test-production-pepper-key-at-least-16-bytes' },
+      },
+    });
+
+    const catalogRes = await app.request('/v1/bible/catalog');
+    expect(catalogRes.status).toBe(200);
+    expect(catalogRes.headers.get('X-Pilgrim-Publish-Allowed')).toBe('true');
+    expect(capturedHeaders.length).toBeGreaterThan(0);
+    expect((capturedHeaders[0] as Record<string, string>)['Authorization']).toBe(
+      'Bearer gcs-sa-token',
+    );
+
+    const readyRes = await app.request('/readyz');
+    expect(readyRes.status).toBe(200);
+    expect(await readyRes.json()).toMatchObject({ ready: true, publishAllowed: true });
+
+    const releaseRes = await app.request('/v1/release-status');
+    expect(releaseRes.status).toBe(200);
+    expect(await releaseRes.json()).toMatchObject({
+      krv1961: { publishAllowed: true },
+      decisions: { d05: 'immutable-gcs-cdn-published' },
+    });
+  });
 });

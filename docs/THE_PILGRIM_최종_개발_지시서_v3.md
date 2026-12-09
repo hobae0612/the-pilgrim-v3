@@ -1233,12 +1233,12 @@ Playwright의 WebKit·모바일 viewport 에뮬레이션은 실제 iOS Safari·�
 | 번호 | 결정 항목 | 선택지 및 권장안 | 미확정 시 차단되는 단계 | 현재 상태 |
 | :---: | :--- | :--- | :--- | :--- |
 | **D-01** | **복구 계정 보호 설계 (`D3+D2+D5`)** | 권장: Custom token 폐기·새 익명 UID 재바인딩(`D3`) + Google `sub` 승인(`D2`) + 가능 시 클라이언트 삭제 차단(`D5`), 충돌 시 Google 소유자 우선 | P3 계정 · P9 Beta | 확정 (2026-12-08: Custom Token 폐기 · 새 익명 UID 재바인딩(D3) + Google `sub` 서버 승인(D2) + 프로젝트 지원 확인 조건부 클라이언트 삭제 차단(D5), 충돌 시 Google 소유자 우선) |
-| **D-02** | **운영 런타임 Node.js 24 LTS 전환** | 권장: P8 클라우드 구성 전 Node 24 Active LTS로 상향 (Node 22 EOL 2027-04-30 대비) | P8 운영 · 정식 출시 | v3 기본안 반영(승인 대기) |
+| **D-02** | **운영 런타임 Node.js 24 LTS 전환** | 권장: P8 클라우드 구성 전 Node 24 Active LTS로 상향 (Node 22 EOL 2027-04-30 대비) | P8 운영 · 정식 출시 | 확정·완료 (2026-12-09: Node 24 LTS 컨테이너·Cloud Run `pilgrim-api` / Jobs 배포 완료) |
 | **D-03** | **픽셀 아트 렌더링 방식 (`pixelcore`)** | 선택: 정적 SVG 유지 vs 홈·지도·가방 한정 `pixelcore` WebGL2 고도화 (Reader 제외·폴백 준수) | P6 비주얼 · P9 Beta | 확정 (2026-12-08: `pixelcore` WebGL2 + 빌드 타임 정적 PNG 폴백 채택, Reader 제외) |
 | **D-04** | **1차 출시(MVP) 장비 카탈로그 범위** | 선택: 66권 전체 개별 장비 vs 대표 권역·주요 책(12~15종) 우선 + 이후 소급 지급 | P6 콘텐츠 · P9 Beta | 확정 (2026-12-08: 옵션 B — 1차 대표 14종 장비 + 전 66권 완독 인장 + 추후 멱등 소급 지급) |
-| **D-05** | **KRV1961 Golden 표본 사람 검수·발행 승인** | 공식 HAN 1,189장 자동 검사 오류 0건 기반 → 사람 대조 Golden Dataset 확정 및 `publishAllowed=true` 승인 | P2 발행 · P9 Beta | Golden 검수 완료 (2026-12-08: 운영자 22개 표본 일치·`--strict` 통과·`goldenVerified=true` / 최종 `publishAllowed=true` 전환은 P8 불변 CDN 발행 시점 승인 대기) |
-| **D-06** | **오프라인 본문 캐시·완료 허용 정책** | 현행 `false/false` 유지 여부 vs 권리·용량·신뢰 등급 설계 후 허용 | P7 최종 정책 · P9 Beta | 결정 대기 |
-| **D-07** | **개인정보 처리방침·동의문·보유 기간·TTL 확정** | 운영 동의문·보유 기간표(만료·TTL 대상 포함) 법률/운영자 검토·승인 | P3 실제 가입 · P9 Beta | 초안 대기 |
-| **D-08** | **탈퇴 완료 후 사용자 확인 수단** | 단기 비식별 상태 조회 토큰(`GET /v1/deletion-status`) 제공 vs 접수 안내 후 Auth 삭제 시 조회 종료 | P8 삭제 운영화 · P9 Beta | 결정 대기 |
-| **D-09** | **Git 원격·`prod` 프로젝트 분리 및 관리자 MFA** | `.gitignore` 검증 후 원격 연결, `the-pilgrim-prod` 생성(Standard/`asia-northeast3`), 관리자 MFA·비상복구 수단 구축 | P8 클라우드 운영 · 정식 출시 | 로컬 Git 초기화만 준비 |
-| **D-10** | **서버 Outbox 및 교회 랭킹 정책 확정** | P5~P9 기간 `COMPLETION_ACCEPTED` 발행/만료 정책 정리 및 P10 교회 랭킹 가중치·임계값·이의제기 절차 승인 | P5/P8 정리 · P10 확장 Beta | 결정 대기 |
+| **D-05** | **KRV1961 Golden 표본 사람 검수·발행 승인** | 공식 HAN 1,189장 자동 검사 오류 0건 기반 → 사람 대조 Golden Dataset 확정 및 `publishAllowed=true` 승인 | P2 발행 · P9 Beta | 확정·완료 (2026-12-10: 22표본 `--strict` 통과 + 비공개 GCS `the-pilgrim-prod-bible-cdn` 불변 아티팩트 업로드·`publishAllowed=true` 운영 전환 완료) |
+| **D-06** | **오프라인 본문 캐시·완료 허용 정책** | 현행 `false/false` 유지 여부 vs 권리·용량·신뢰 등급 설계 후 허용 | P7 최종 정책 · P9 Beta | 확정 (2026-12-10: Beta 1 현행 `contentCacheAllowed=false` / `offlineCompletionAllowed=false` 유지 확정) |
+| **D-07** | **개인정보 처리방침·동의문·보유 기간·TTL 확정** | 운영 동의문·보유 기간표(만료·TTL 대상 포함) 법률/운영자 검토·승인 | P3 실제 가입 · P9 Beta | 초안 작성 완료 (`docs/legal/privacy-policy-and-consents-draft.md`, 2026-12-10 · 법률 최종 검토 대기) |
+| **D-08** | **탈퇴 완료 후 사용자 확인 수단** | 단기 비식별 상태 조회 토큰(`GET /v1/deletion-status`) 제공 vs 접수 안내 후 Auth 삭제 시 조회 종료 | P8 삭제 운영화 · P9 Beta | 확정 (2026-12-10: 단기 비식별 상태 조회 토큰 `GET /v1/deletion-status` · 30일 TTL 제공 확정) |
+| **D-09** | **Git 원격·`prod` 프로젝트 분리 및 관리자 MFA** | `.gitignore` 검증 후 원격 연결, `the-pilgrim-prod` 생성(Standard/`asia-northeast3`), 관리자 MFA·비상복구 수단 구축 | P8 클라우드 운영 · 정식 출시 | 확정·완료 (2026-12-09: `hobae0612/the-pilgrim-v3` 공개 원격·`the-pilgrim-prod` Standard/PITR/Backup·TOTP MFA+Allowlist 구축 완료) |
+| **D-10** | **서버 Outbox 및 교회 랭킹 정책 확정** | P5~P9 기간 `COMPLETION_ACCEPTED` 발행/만료 정책 정리 및 P10 교회 랭킹 가중치·임계값·이의제기 절차 승인 | P5/P8 정리 · P10 확장 Beta | 확정 (2026-12-10: Beta 1 현행 `RANKING_V1` 기본값 — 최소 5명·일일 5장·30일 쿨다운·가중치 40/30/20/10%·7일 Outbox TTL 확정) |

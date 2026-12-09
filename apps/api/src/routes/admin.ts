@@ -33,11 +33,18 @@ async function parseJsonBody(req: Request): Promise<unknown> {
   }
 }
 
-async function readKrv1961StatusSummary(): Promise<{
+async function readKrv1961StatusSummary(runtimePublishAllowed?: boolean): Promise<{
   goldenVerified: boolean;
   publishAllowed: boolean;
   approvalStatus: string;
 }> {
+  if (runtimePublishAllowed) {
+    return {
+      goldenVerified: true,
+      publishAllowed: true,
+      approvalStatus: 'APPROVED',
+    };
+  }
   try {
     const statusPath = resolve(process.cwd(), 'data/translations/KRV1961.status.json');
     const raw = JSON.parse(await readFile(statusPath, 'utf8')) as unknown;
@@ -48,10 +55,11 @@ async function readKrv1961StatusSummary(): Promise<{
       approvalStatus: parsed.approvalStatus,
     };
   } catch {
+    const fallbackPublish = runtimePublishAllowed ?? KRV1961_RIGHTS_MATRIX.publishAllowed;
     return {
       goldenVerified: true,
-      publishAllowed: KRV1961_RIGHTS_MATRIX.publishAllowed,
-      approvalStatus: KRV1961_RIGHTS_MATRIX.publishAllowed ? 'APPROVED' : 'REVIEW_REQUIRED',
+      publishAllowed: fallbackPublish,
+      approvalStatus: fallbackPublish ? 'APPROVED' : 'REVIEW_REQUIRED',
     };
   }
 }
@@ -65,6 +73,7 @@ export function createAdminRoutes(options: {
   auditLogRepo: AuditLogRepository;
   pepperKeyRing: PepperKeyRing;
   churchRankingService?: ChurchRankingService | undefined;
+  biblePublishAllowed?: boolean | undefined;
   now?: (() => Date) | undefined;
 }) {
   const routes = new Hono<{ Variables: AppVariables }>();
@@ -84,7 +93,7 @@ export function createAdminRoutes(options: {
     const [jobs, recentAuditLogs, krvStatus] = await Promise.all([
       options.deletionRepo.listDeletionJobs(),
       options.auditLogRepo.listRecent(20),
-      readKrv1961StatusSummary(),
+      readKrv1961StatusSummary(options.biblePublishAllowed),
     ]);
 
     const jobCounts = {
@@ -214,7 +223,7 @@ export function createAdminRoutes(options: {
       throw new AppHttpError('VALIDATION_ERROR', 400, '발행 승인 ID와 사유 형식이 올바르지 않습니다.');
     }
 
-    const krvStatus = await readKrv1961StatusSummary();
+    const krvStatus = await readKrv1961StatusSummary(options.biblePublishAllowed);
     if (!krvStatus.goldenVerified) {
       throw new AppHttpError(
         'GOLDEN_VERIFICATION_REQUIRED',
@@ -223,6 +232,7 @@ export function createAdminRoutes(options: {
       );
     }
 
+    const currentPublishAllowed = options.biblePublishAllowed ?? KRV1961_RIGHTS_MATRIX.publishAllowed;
     const nowIso = now().toISOString();
     await options.auditLogRepo.append({
       actorUid: verifiedAuth.uid,
@@ -231,7 +241,7 @@ export function createAdminRoutes(options: {
       targetType: 'TRANSLATION',
       targetId: parsed.data.translationId,
       summaryHash: hashAuditSummary(parsed.data),
-      beforeSummary: `publishAllowed=${String(KRV1961_RIGHTS_MATRIX.publishAllowed)}`,
+      beforeSummary: `publishAllowed=${String(currentPublishAllowed)}`,
       afterSummary: `Gate check verified (dryRun, contentVersion=${parsed.data.contentVersion})`,
       reason: parsed.data.reason,
       approvalId: parsed.data.approvalId,
@@ -244,9 +254,10 @@ export function createAdminRoutes(options: {
       dryRunOnly: true,
       translationId: parsed.data.translationId,
       contentVersion: parsed.data.contentVersion,
-      currentPublishAllowed: KRV1961_RIGHTS_MATRIX.publishAllowed,
-      message:
-        'Golden 검수 및 감사 기록이 확인되었습니다. 실제 불변 CDN 버킷 발행 시 설정 플래그를 전환합니다.',
+      currentPublishAllowed,
+      message: currentPublishAllowed
+        ? 'Golden 검수 및 불변 CDN 발행 상태(D-05)가 확인되었습니다.'
+        : 'Golden 검수 및 감사 기록이 확인되었습니다. 실제 불변 CDN 버킷 발행 시 설정 플래그를 전환합니다.',
     });
   });
 
@@ -257,7 +268,7 @@ export function createAdminRoutes(options: {
       asOfEffectiveDate,
       consentedUsers: [],
     });
-    const krvStatus = await readKrv1961StatusSummary();
+    const krvStatus = await readKrv1961StatusSummary(options.biblePublishAllowed);
 
     return c.json({
       kpi: kpiSummary,

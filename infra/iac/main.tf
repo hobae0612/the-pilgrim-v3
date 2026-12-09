@@ -89,6 +89,12 @@ resource "google_storage_bucket" "bible_cdn" {
   }
 }
 
+resource "google_storage_bucket_iam_member" "api_bible_cdn_viewer" {
+  bucket = google_storage_bucket.bible_cdn.name
+  role   = "roles/storage.objectViewer"
+  member = "serviceAccount:${google_service_account.api_sa.email}"
+}
+
 # 6. Node 24 Cloud Run API 서비스 (§24A.2)
 resource "google_cloud_run_v2_service" "api" {
   name                = "pilgrim-api"
@@ -142,6 +148,14 @@ resource "google_cloud_run_v2_service" "api" {
       env {
         name  = "PILGRIM_BIBLE_CONTENT_VERSION"
         value = var.bible_content_version
+      }
+      env {
+        name  = "PILGRIM_BIBLE_MANIFEST_HASH"
+        value = var.bible_manifest_hash
+      }
+      env {
+        name  = "PILGRIM_BIBLE_PUBLISH_ALLOWED"
+        value = var.bible_publish_allowed
       }
       env {
         name = "PILGRIM_RECOVERY_PEPPERS_JSON"

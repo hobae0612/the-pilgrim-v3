@@ -21,7 +21,8 @@
     "build": "corepack pnpm -r --if-present build",
     "check": "corepack pnpm typecheck && corepack pnpm lint && corepack pnpm test && corepack pnpm build",
     "bible:validate": "node --experimental-strip-types scripts/validate-bible/cli.ts",
-    "bible:golden-check": "node --experimental-strip-types scripts/validate-bible/golden-cli.ts"
+    "bible:golden-check": "node --experimental-strip-types scripts/validate-bible/golden-cli.ts",
+    "bible:prepare-release": "node --experimental-strip-types scripts/validate-bible/publish-release-cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

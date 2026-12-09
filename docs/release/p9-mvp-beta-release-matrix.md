@@ -41,7 +41,9 @@
 - [x] 계정 연결(`D2`)·복구(`D3`)·7단계 삭제·중복 완료·오프라인 5대 경계 자동화 시험 통과
 - [x] 관리자 MFA·Allowlist·감사 로그·Pepper 로테이션·Node 24 Dockerfile·Terraform IaC 구비
 - [x] `19A` 복귀 UX·비식별 1차 Beta KPI 계측(`evaluateBetaKpiSummary`, 외부 Analytics 기본 OFF) 구현
-- [x] `D-02`: `the-pilgrim-prod` Node 24 Cloud Run API/Worker/Scheduler, Standard Firestore(PITR/백업), Secret Manager, Multi-site Hosting, reCAPTCHA Enterprise App Check, 관리자 TOTP MFA + Allowlist 프로비저닝·배포 완료
-- [ ] **운영자 최종 승인 대기**:
-  - `D-05`: 불변 CDN 버킷 업로드 후 `publishAllowed=true` 최종 전환 승인
-  - `D-06 ~ D-10`: 오프라인 캐시 정책(`false/false` 유지 여부), 개인정보 처리방침 법률 검토, `D-08` 탈퇴 상태 토큰 정책 확정, 실기기 Beta 1(10~30명) 진행
+- [x] `D-02` · `D-09`: `the-pilgrim-prod` Node 24 Cloud Run API/Worker/Scheduler, Standard Firestore(PITR/백업), Secret Manager, Multi-site Hosting, reCAPTCHA Enterprise App Check, 관리자 TOTP MFA + Allowlist 및 공개 Git 원격(`hobae0612/the-pilgrim-v3`) 구축·배포 완료
+- [x] `D-05`: `KRV1961` 22표본 `--strict` 통과 후 비공개 불변 GCS 버킷(`gs://the-pilgrim-prod-bible-cdn`) 업로드 및 운영 `publishAllowed=true` 전환 완료
+- [x] `D-06` · `D-08` · `D-10`: 오프라인 정책 `false/false` 유지(`D-06`), `GET /v1/deletion-status` 30일 TTL 상태 조회(`D-08`), Beta 1 `RANKING_V1` 기본값(`D-10`) 확정
+- [ ] **출시 전 잔여 확인**:
+  - `D-07`: [privacy-policy-and-consents-draft.md](file:///C:/Users/%ED%98%B8%EB%B0%B0/the-pilgrim-v3/docs/legal/privacy-policy-and-consents-draft.md) 개인정보 처리방침·동의문·TTL 표 법률 최종 검토
+  - 실기기 Beta 1(10~30명) 검증(iOS Safari · Galaxy Fold · Android PWA A2HS) 진행

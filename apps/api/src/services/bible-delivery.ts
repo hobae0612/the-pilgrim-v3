@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { PROTESTANT_66_BOOKS } from '@pilgrim/bible-core';
 import { KRV1961_RIGHTS_MATRIX } from '@pilgrim/config';
+import { applicationDefault } from 'firebase-admin/app';
 import {
   bibleCatalogResponseSchema,
   bibleManifestSchema,
@@ -610,6 +611,43 @@ export interface CdnBibleDeliveryServiceOptions {
   publishAllowed?: boolean | undefined;
   manifestHash?: string | undefined;
   fetchImpl?: typeof fetch | undefined;
+  getAuthHeaders?: (() => Promise<Record<string, string> | undefined>) | undefined;
+}
+
+function createGoogleCloudStorageAuthHeaderProvider(): () => Promise<Record<string, string> | undefined> {
+  const credential = applicationDefault();
+  let cachedToken: { headerValue: string; expiresAtMs: number } | null = null;
+  let inFlightPromise: Promise<Record<string, string> | undefined> | null = null;
+
+  return async () => {
+    const nowMs = Date.now();
+    if (cachedToken && nowMs < cachedToken.expiresAtMs - 60_000) {
+      return { Authorization: cachedToken.headerValue };
+    }
+    if (inFlightPromise) {
+      return inFlightPromise;
+    }
+
+    inFlightPromise = credential
+      .getAccessToken()
+      .then((tokenResult) => {
+        if (!tokenResult.access_token) {
+          return undefined;
+        }
+        const expiresInMs = Math.max(60, tokenResult.expires_in ?? 300) * 1000;
+        const headerValue = `Bearer ${tokenResult.access_token}`;
+        cachedToken = {
+          headerValue,
+          expiresAtMs: Date.now() + expiresInMs,
+        };
+        return { Authorization: headerValue };
+      })
+      .finally(() => {
+        inFlightPromise = null;
+      });
+
+    return inFlightPromise;
+  };
 }
 
 interface LoadedCdnBundle {
@@ -647,6 +685,7 @@ export class CdnBibleDeliveryService implements BibleDeliveryService {
   private readonly publishAllowed: boolean;
   private readonly expectedManifestHash: string | undefined;
   private readonly fetchImpl: typeof fetch;
+  private readonly getAuthHeaders: (() => Promise<Record<string, string> | undefined>) | undefined;
   private cachedBundle: LoadedCdnBundle | null = null;
   private loadingPromise: Promise<LoadedCdnBundle> | null = null;
   private readonly chapterCache = new Map<string, BibleChapterDeliveryResult>();
@@ -657,6 +696,12 @@ export class CdnBibleDeliveryService implements BibleDeliveryService {
     this.publishAllowed = options.publishAllowed ?? KRV1961_RIGHTS_MATRIX.publishAllowed;
     this.expectedManifestHash = options.manifestHash?.trim() || undefined;
     this.fetchImpl = options.fetchImpl ?? fetch;
+    const parsedHost = new URL(this.baseUrl).hostname;
+    this.getAuthHeaders =
+      options.getAuthHeaders ??
+      (!options.fetchImpl && parsedHost === 'storage.googleapis.com'
+        ? createGoogleCloudStorageAuthHeaderProvider()
+        : undefined);
   }
 
   private assertPublishAllowed(): void {
@@ -679,9 +724,11 @@ export class CdnBibleDeliveryService implements BibleDeliveryService {
   private async fetchBytes(url: string, notFoundCode: string, retryable = true): Promise<Buffer> {
     let response: Response;
     try {
+      const authHeaders = this.getAuthHeaders ? await this.getAuthHeaders() : undefined;
       response = await this.fetchImpl(url, {
         headers: {
           Accept: 'application/json',
+          ...(authHeaders ?? {}),
         },
       });
     } catch {

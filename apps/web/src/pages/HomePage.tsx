@@ -96,7 +96,7 @@ export function HomePage() {
         </PilgrimCard>
       ) : null}
 
-      <PilgrimCard className="overflow-hidden p-0">
+      <PilgrimCard className="overflow-hidden" style={{ padding: 0 }}>
         <PixelSceneFrame title="HomeLandscape">
           {() => (
             <img
@@ -108,7 +108,10 @@ export function HomePage() {
               }
               width={960}
               height={400}
+              loading="eager"
+              decoding="async"
               className="pixelated-art block h-auto w-full object-cover"
+              style={{ backgroundColor: 'var(--soft)' }}
             />
           )}
         </PixelSceneFrame>
