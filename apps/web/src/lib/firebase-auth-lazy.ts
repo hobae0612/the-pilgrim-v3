@@ -37,7 +37,10 @@ let cachedAuthPromise: Promise<{
   authMod: typeof import('firebase/auth');
 }> | null = null;
 let emulatorConnected = false;
-let cachedAppCheckPromise: Promise<string | null> | null = null;
+let cachedAppCheckInstancePromise: Promise<{
+  instance: unknown;
+  getToken: typeof import('firebase/app-check').getToken;
+} | null> | null = null;
 
 function toSnapshot(user: AuthSessionInternal): FirebaseAuthUserSnapshot {
   return {
@@ -103,31 +106,41 @@ export async function getAppCheckTokenLazy(): Promise<string | null> {
   if (!cfg.appCheckSiteKey || !isFirebaseClientConfigured()) {
     return null;
   }
-  if (cachedAppCheckPromise) {
-    return cachedAppCheckPromise;
+  if (!cachedAppCheckInstancePromise) {
+    cachedAppCheckInstancePromise = (async () => {
+      try {
+        const [{ app }, appCheckMod] = await Promise.all([
+          ensureAuthRuntime(),
+          import('firebase/app-check'),
+        ]);
+        const instance = appCheckMod.initializeAppCheck(
+          app as Parameters<typeof appCheckMod.initializeAppCheck>[0],
+          {
+            provider: new appCheckMod.ReCaptchaEnterpriseProvider(cfg.appCheckSiteKey),
+            isTokenAutoRefreshEnabled: true,
+          },
+        );
+        return { instance, getToken: appCheckMod.getToken };
+      } catch {
+        cachedAppCheckInstancePromise = null;
+        return null;
+      }
+    })();
   }
 
-  cachedAppCheckPromise = (async () => {
-    try {
-      const [{ app }, appCheckMod] = await Promise.all([
-        ensureAuthRuntime(),
-        import('firebase/app-check'),
-      ]);
-      const instance = appCheckMod.initializeAppCheck(
-        app as Parameters<typeof appCheckMod.initializeAppCheck>[0],
-        {
-          provider: new appCheckMod.ReCaptchaV3Provider(cfg.appCheckSiteKey),
-          isTokenAutoRefreshEnabled: true,
-        },
-      );
-      const tokenResult = await appCheckMod.getToken(instance, false);
-      return tokenResult.token;
-    } catch {
-      return null;
-    }
-  })();
-
-  return cachedAppCheckPromise;
+  const runtime = await cachedAppCheckInstancePromise;
+  if (!runtime) {
+    return null;
+  }
+  try {
+    const tokenResult = await runtime.getToken(
+      runtime.instance as Parameters<typeof runtime.getToken>[0],
+      false,
+    );
+    return tokenResult.token;
+  } catch {
+    return null;
+  }
 }
 
 export async function restoreExistingUserLazy(): Promise<FirebaseAuthUserSnapshot | null> {

@@ -241,4 +241,29 @@ describe('production ops middleware and CDN bible delivery', () => {
     expect(chapter.etag).toBe(`"sha256-${chapterSha}"`);
     expect(chapter.document.verses[0]?.text).toContain('태초에');
   });
+
+  it('serves /v1/healthz and returns 403 BIBLE_NOT_PUBLISHED in production even without local data directory', async () => {
+    const app = createApp({
+      environment: 'production',
+      dataDir: '/non-existent-data-dir-in-container',
+      allowedOrigins: ['https://the-pilgrim-prod.web.app'],
+      pepperKeyRing: {
+        activeVersion: 'v1',
+        keys: { v1: 'test-production-pepper-key-at-least-16-bytes' },
+      },
+    });
+
+    const healthRes = await app.request('/v1/healthz');
+    expect(healthRes.status).toBe(200);
+    expect(await healthRes.json()).toMatchObject({
+      ok: true,
+      service: 'pilgrim-api',
+      env: 'production',
+    });
+
+    const bibleRes = await app.request('/v1/bible/catalog');
+    expect(bibleRes.status).toBe(403);
+    const errBody = (await bibleRes.json()) as { error: { code: string } };
+    expect(errBody.error.code).toBe('BIBLE_NOT_PUBLISHED');
+  });
 });

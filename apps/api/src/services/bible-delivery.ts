@@ -446,8 +446,8 @@ export class LocalReviewBibleDeliveryService implements BibleDeliveryService {
     };
   }
 
-  private assertAccessAllowed(bundle: LoadedBibleBundle): void {
-    if (this.environment === 'production' && !bundle.effectivePublishAllowed) {
+  private assertEnvironmentAllowedBeforeDiskRead(): void {
+    if (this.environment === 'production' && !KRV1961_RIGHTS_MATRIX.publishAllowed) {
       throw new BibleDeliveryError(
         'BIBLE_NOT_PUBLISHED',
         403,
@@ -461,6 +461,17 @@ export class LocalReviewBibleDeliveryService implements BibleDeliveryService {
         '현재 번역본은 읽기 권한이 비활성화되어 있습니다.',
       );
     }
+  }
+
+  private assertAccessAllowed(bundle: LoadedBibleBundle): void {
+    if (this.environment === 'production' && !bundle.effectivePublishAllowed) {
+      throw new BibleDeliveryError(
+        'BIBLE_NOT_PUBLISHED',
+        403,
+        '발행 승인되지 않은 성경 본문은 운영 환경에서 제공할 수 없습니다.',
+      );
+    }
+    this.assertEnvironmentAllowedBeforeDiskRead();
   }
 
   async getCatalog(input?: { translationId?: string | undefined }): Promise<BibleCatalogResponse> {
@@ -481,6 +492,7 @@ export class LocalReviewBibleDeliveryService implements BibleDeliveryService {
       }
     }
 
+    this.assertEnvironmentAllowedBeforeDiskRead();
     const bundle = await this.loadBundle();
     this.assertAccessAllowed(bundle);
 
@@ -532,6 +544,7 @@ export class LocalReviewBibleDeliveryService implements BibleDeliveryService {
       );
     }
 
+    this.assertEnvironmentAllowedBeforeDiskRead();
     const bundle = await this.loadBundle();
     this.assertAccessAllowed(bundle);
 

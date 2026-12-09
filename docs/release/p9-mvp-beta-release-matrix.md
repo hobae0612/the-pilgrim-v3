@@ -41,7 +41,7 @@
 - [x] 계정 연결(`D2`)·복구(`D3`)·7단계 삭제·중복 완료·오프라인 5대 경계 자동화 시험 통과
 - [x] 관리자 MFA·Allowlist·감사 로그·Pepper 로테이션·Node 24 Dockerfile·Terraform IaC 구비
 - [x] `19A` 복귀 UX·비식별 1차 Beta KPI 계측(`evaluateBetaKpiSummary`, 외부 Analytics 기본 OFF) 구현
+- [x] `D-02`: `the-pilgrim-prod` Node 24 Cloud Run API/Worker/Scheduler, Standard Firestore(PITR/백업), Secret Manager, Multi-site Hosting, reCAPTCHA Enterprise App Check, 관리자 TOTP MFA + Allowlist 프로비저닝·배포 완료
 - [ ] **운영자 최종 승인 대기**:
-  - `D-02`: Node 24 Cloud Run 운영 이미지 배포
   - `D-05`: 불변 CDN 버킷 업로드 후 `publishAllowed=true` 최종 전환 승인
-  - `D-06 ~ D-10`: 오프라인 캐시 정책(`false/false` 유지 여부), 개인정보 처리방침 법률 검토, `D-08` 탈퇴 상태 토큰 정책 확정, `the-pilgrim-prod` 생성 및 실기기 Beta 1(10~30명) 진행
+  - `D-06 ~ D-10`: 오프라인 캐시 정책(`false/false` 유지 여부), 개인정보 처리방침 법률 검토, `D-08` 탈퇴 상태 토큰 정책 확정, 실기기 Beta 1(10~30명) 진행

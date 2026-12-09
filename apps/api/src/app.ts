@@ -274,14 +274,15 @@ export function createApp(options: CreateAppOptions = {}) {
     }
   });
 
-  app.get('/healthz', (c) => {
-    return c.json({
-      ok: true,
-      service: 'pilgrim-api',
-      env: envName,
-      node: process.version,
-    });
+  const healthPayload = () => ({
+    ok: true,
+    service: 'pilgrim-api',
+    env: envName,
+    node: process.version,
   });
+
+  app.get('/healthz', (c) => c.json(healthPayload()));
+  app.get('/v1/healthz', (c) => c.json(healthPayload()));
 
   app.get('/readyz', (c) => {
     return c.json({

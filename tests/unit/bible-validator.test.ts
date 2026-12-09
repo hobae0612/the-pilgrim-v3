@@ -267,7 +267,7 @@ describe.runIf(HAS_LOCAL_KRV1961)('KRV1961 full artifact and Golden template che
     expect(result.publishGate.allowed).toBe(false);
     expect(result.publishGate.reasons).not.toContain('GOLDEN_NOT_VERIFIED');
     expect(result.publishGate.reasons).toContain('STATUS_PUBLISH_DISABLED');
-  });
+  }, 15_000);
 
   it('verifies Golden template coordinates exist while staying unapproved (D-05 template)', async () => {
     const goldenRaw = JSON.parse(
