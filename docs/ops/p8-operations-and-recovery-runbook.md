@@ -76,4 +76,5 @@
 - [x] `D-08`: 단기 비식별 탈퇴 상태 조회 토큰(`GET /v1/deletion-status`, 30일 TTL) 제공 확정
 - [x] `D-09`: Git 공개 원격·`the-pilgrim-prod`·관리자 TOTP MFA + Allowlist 구축 완료
 - [x] `D-10`: Beta 1 현행 `RANKING_V1` 기본값(최소 5명·일일 5장·30일 쿨다운·가중치 40/30/20/10%·7일 Outbox TTL) 확정
-- [ ] `D-07`: [privacy-policy-and-consents-draft.md](file:///C:/Users/%ED%98%B8%EB%B0%B0/the-pilgrim-v3/docs/legal/privacy-policy-and-consents-draft.md) 초안 작성 완료 — 법률 전문가 최종 검토 대기
+- [x] `D-07`: [privacy-policy-and-consents-draft.md](file:///C:/Users/%ED%98%B8%EB%B0%B0/the-pilgrim-v3/docs/legal/privacy-policy-and-consents-draft.md) 운영자 확인 및 앱 `/me` 법적 고지·TTL·§24B 문의 창구 반영 완료 (Beta 1 적용)
+- **실운영 Cloud Scheduler / Jobs 점검(2026-12-13)**: `pilgrim-deletion-worker-15m`(`*/15 * * * * Asia/Seoul`) 및 `pilgrim-ttl-cleanup-daily`(`0 3 * * * Asia/Seoul`) `ENABLED` · 정상 실행 확인

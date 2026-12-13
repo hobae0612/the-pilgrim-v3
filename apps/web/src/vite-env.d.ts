@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_APP_ID?: string;
   readonly VITE_FIREBASE_AUTH_EMULATOR_HOST?: string;
   readonly VITE_FIREBASE_APPCHECK_SITE_KEY?: string;
+  readonly VITE_SUPPORT_CONTACT_EMAIL?: string;
 }
 
 interface ImportMeta {

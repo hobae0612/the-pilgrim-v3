@@ -761,29 +761,65 @@ export function MePage() {
       </PilgrimCard>
 
       <PilgrimCard>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-semibold">법적 고지 · 개인정보 · 문의 (§22.4 · §24B)</h2>
-          <StatusBadge label="계정·정정·이의제기" tone="neutral" />
+          <StatusBadge label="Beta 1 고지·문의" tone="neutral" />
         </div>
         <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>
-          일반 정정 문의는 7영업일 이내, 개인정보 열람·삭제 요청은 법정 기한(72시간 내 1차 회신 목표) 기준으로 처리합니다.
+          일반 정정 문의는 7영업일 이내, 개인정보 열람·정정·삭제 요청은 법정 기한(72시간 내 1차 접수 목표) 기준으로 처리합니다.
         </p>
         <div className="mt-3 space-y-2 text-xs" style={{ color: 'var(--muted)' }}>
           <details className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)' }}>
             <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text)' }}>
-              개인정보 수집·이용·보유기간 및 신앙 기록 분리 보호 (제23조)
+              서비스 이용약관 핵심 안내 (Beta 1)
             </summary>
             <p className="mt-2 leading-relaxed">
-              필수 수집: Firebase 인증 UID, 만 14세 이상 확인 여부, 서비스 통독·하이라이트 기록.
-              신앙 관련 데이터는 제3자 광고·마케팅에 공유하지 않으며, 탈퇴 요청 시 즉시 읽기 접근을 차단하고 순차 파기합니다(보안 이벤트 90일, 감사 로그 180일, 파기 툼스톤 최소화 보관 후 자동 만료).
+              THE PILGRIM은 광고·유료 결제·후원 팝업이 없는 무료·비영리 성경 통독 서비스입니다.
+              통독 장수와 공동 랭킹 지표는 신앙의 우열을 평가하지 않으며(신앙 비점수화),
+              만 14세 미만은 서버 가입·기록 생성이 제한되어 로컬 읽기 프리뷰만 이용할 수 있습니다.
             </p>
           </details>
           <details className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)' }}>
             <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text)' }}>
-              성경 본문 저작권(KRV1961) 및 오프라인·공유 정책 안내
+              개인정보 처리방침 · 신앙 기록 보호(제23조) · 보유기간/TTL 안내
             </summary>
             <p className="mt-2 leading-relaxed">
-              성경전서 개역한글판(KRV1961) · 대한성서공회 제공. 권리·법무 승인(`D-05`) 전까지는 로컬 검수 전용이며 성경 본문 전체 오프라인 캐시 및 본문 인용 카드 생성은 비활성화됩니다.
+              최소 수집 원칙에 따라 Firebase Auth UID, Google 연결 시 식별자(sub)·이메일, 선택한 교회 ID 및 동의된 통독·하이라이트 기록만 서울 리전(asia-northeast3)에 저장합니다.
+              외부 행동 추적 SDK는 비활성화(externalAnalyticsEnabled=false)되어 있으며 제3자 광고·마케팅에 제공하지 않습니다.
+              자동 만료(TTL): 읽기 세션(readingSessions) 30분 · 복구 제한 카운터(recoveryRateLimits) 24시간 · 서버 Outbox(serverOutbox) 7일 · 완료 영수증/탈퇴 작업 및 상태 조회 토큰(deletionJobs·statusReceiptToken)/폐기된 복구 검증자 30일 · 활성 복구 검증자 90일.
+              탈퇴 시 7단계 파이프라인으로 즉시 파기하며, 백업 복원 차단용 비식별 해시(deletionTombstones)만 남기고 완료 여부는 GET /v1/deletion-status 토큰(D-08)으로 확인할 수 있습니다.
+            </p>
+          </details>
+          <details className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)' }}>
+            <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text)' }}>
+              성경 본문 저작권(KRV1961) 및 오프라인·공유 정책 (D-05 · D-06)
+            </summary>
+            <p className="mt-2 leading-relaxed">
+              『성경전서 개역한글판(1961)』 · 대한성서공회 공식 본문(KBS-FAQ-2017-10-27)에 따르며, Golden 22표본 검증 및 비공개 불변 저장소 발행 승인(D-05)이 적용되어 있습니다.
+              Beta 1 정책(D-06)에 따라 오프라인 본문 캐시 및 오프라인 장 완료는 비활성(false / false)으로 유지되며, 공유카드 본문 인용도 차단(quoteShareAllowed=false)됩니다.
+            </p>
+          </details>
+          <details className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)' }}>
+            <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text)' }}>
+              1인 운영자 정정 · 이의제기 · 개인정보 문의 창구 (§24B)
+            </summary>
+            <p className="mt-2 leading-relaxed">
+              교회 디렉터리 정정(교회명·공개 주소·정정 사유), 랭킹 이의제기(비식별 진단 ID), 개인정보 열람·정정·삭제 요청을 접수합니다.
+              신분증·교인 증명·원문 하이라이트 제출은 요구하지 않습니다.{' '}
+              {import.meta.env.VITE_SUPPORT_CONTACT_EMAIL?.trim() ? (
+                <>
+                  운영자 문의 이메일:{' '}
+                  <a
+                    href={`mailto:${import.meta.env.VITE_SUPPORT_CONTACT_EMAIL.trim()}`}
+                    className="underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {import.meta.env.VITE_SUPPORT_CONTACT_EMAIL.trim()}
+                  </a>
+                </>
+              ) : (
+                '운영자 공식 문의 채널(배포 환경 설정 이메일 또는 공식 저장소 Issue)을 통해 접수해 주세요.'
+              )}
             </p>
           </details>
         </div>

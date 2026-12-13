@@ -44,6 +44,8 @@
 - [x] `D-02` · `D-09`: `the-pilgrim-prod` Node 24 Cloud Run API/Worker/Scheduler, Standard Firestore(PITR/백업), Secret Manager, Multi-site Hosting, reCAPTCHA Enterprise App Check, 관리자 TOTP MFA + Allowlist 및 공개 Git 원격(`hobae0612/the-pilgrim-v3`) 구축·배포 완료
 - [x] `D-05`: `KRV1961` 22표본 `--strict` 통과 후 비공개 불변 GCS 버킷(`gs://the-pilgrim-prod-bible-cdn`) 업로드 및 운영 `publishAllowed=true` 전환 완료
 - [x] `D-06` · `D-08` · `D-10`: 오프라인 정책 `false/false` 유지(`D-06`), `GET /v1/deletion-status` 30일 TTL 상태 조회(`D-08`), Beta 1 `RANKING_V1` 기본값(`D-10`) 확정
-- [ ] **출시 전 잔여 확인**:
-  - `D-07`: [privacy-policy-and-consents-draft.md](file:///C:/Users/%ED%98%B8%EB%B0%B0/the-pilgrim-v3/docs/legal/privacy-policy-and-consents-draft.md) 개인정보 처리방침·동의문·TTL 표 법률 최종 검토
-  - 실기기 Beta 1(10~30명) 검증(iOS Safari · Galaxy Fold · Android PWA A2HS) 진행
+- [x] `D-07`: [privacy-policy-and-consents-draft.md](file:///C:/Users/%ED%98%B8%EB%B0%B0/the-pilgrim-v3/docs/legal/privacy-policy-and-consents-draft.md) 운영자 확인 및 앱 `/me` 법적 고지·TTL·§24B 문의 UI 반영 완료 (Beta 1 적용)
+- [x] **운영 스케줄러 실동작 확인**: Cloud Scheduler `pilgrim-deletion-worker-15m` · `pilgrim-ttl-cleanup-daily` 정상 실행 확인 (`2026-12-13`)
+- [ ] **Beta 1 및 정식 출시 잔여 과제**:
+  - 실기기 Beta 1(10~30명) 검증(iOS Safari · Galaxy Fold · Android PWA A2HS) 및 `VITE_SUPPORT_CONTACT_EMAIL` 확정
+  - 정식 출시(GA) 전 §26 격리 백업 복원(PITR + `reapplyTombstoneAfterRestore`) 훈련 1회 수행
